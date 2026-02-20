@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qual é o seu Perfil Financeiro? | A Psicologia Financeira</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════
+       SCREEN 1 — INTRO
+  ══════════════════════════════ -->
+  <section id="screen-intro" class="screen active">
+    <span class="intro-badge">Baseado em A Psicologia Financeira · Morgan Housel</span>
+
+    <h1 class="intro-title">Qual é o seu<br><em>perfil financeiro?</em></h1>
+
+    <div class="intro-divider"></div>
+
+    <p class="intro-subtitle">
+      10 perguntas sobre situações do dia a dia revelam como você realmente se comporta com dinheiro — muito além do que qualquer fórmula poderia explicar.
+    </p>
+
+    <div class="intro-cards">
+      <div class="intro-card">
+        <div class="intro-card-icon">🔇</div>
+        <h3>Poupador Silencioso</h3>
+        <p>Constrói riqueza invisível com constância e tempo.</p>
+      </div>
+      <div class="intro-card">
+        <div class="intro-card-icon">✨</div>
+        <h3>Caçador de Status</h3>
+        <p>Usa o dinheiro como espelho da identidade social.</p>
+      </div>
+      <div class="intro-card">
+        <div class="intro-card-icon">⚖️</div>
+        <h3>Estrategista Razoável</h3>
+        <p>Prefere planos que dormem em paz a planos perfeitos.</p>
+      </div>
+      <div class="intro-card">
+        <div class="intro-card-icon">🛡️</div>
+        <h3>Sobrevivente Precavido</h3>
+        <p>Acredita que sobreviver a crises vale mais que lucrar.</p>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="startQuiz()">
+      Descobrir meu perfil
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <p class="intro-source">Projeto de Portfólio · Psicologia Financeira · NotebookLM</p>
+  </section>
+
+  <!-- ══════════════════════════════
+       SCREEN 2 — QUIZ
+  ══════════════════════════════ -->
+  <section id="screen-quiz" class="screen">
+    <div class="quiz-header">
+      <div class="progress-info">
+        <span class="progress-label">Progresso</span>
+        <span class="progress-count" id="progress-count">1 / 10</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width: 10%"></div>
+      </div>
+    </div>
+
+    <div class="question-card" id="question-card">
+      <p class="question-number" id="q-number">Questão 01</p>
+      <h2 class="question-text" id="q-text"></h2>
+      <div class="options-grid" id="options-grid"></div>
+    </div>
+
+    <div class="quiz-nav">
+      <button class="btn-back" id="btn-back" onclick="prevQuestion()">← Voltar</button>
+      <button class="btn-next" id="btn-next" onclick="nextQuestion()">Próxima →</button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       SCREEN 3 — RESULT
+  ══════════════════════════════ -->
+  <section id="screen-result" class="screen">
+    <p class="result-eyebrow">Seu resultado</p>
+    <h1 class="result-headline" id="result-headline"></h1>
+
+    <div class="result-card" id="result-card">
+      <div class="profile-header">
+        <div class="profile-icon" id="result-icon"></div>
+        <div class="profile-title-group">
+          <h2 id="result-name"></h2>
+          <p class="profile-subtitle" id="result-subtitle"></p>
+        </div>
+      </div>
+
+      <div class="result-section">
+        <p class="result-section-title">Como você se relaciona com dinheiro</p>
+        <p class="result-description" id="result-desc"></p>
+      </div>
+
+      <div class="result-section">
+        <p class="result-section-title">Seus vieses cognitivos</p>
+        <div class="biases-list" id="result-biases"></div>
+      </div>
+
+      <div class="result-section">
+        <p class="result-section-title">Dicas para evoluir</p>
+        <div class="tips-list" id="result-tips"></div>
+      </div>
+
+      <div class="score-bar-section">
+        <p class="result-section-title">Distribuição do seu perfil</p>
+        <div class="score-bars" id="score-bars"></div>
+      </div>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn-restart" onclick="restart()">↺ Refazer o quiz</button>
+      <button class="btn-primary" onclick="shareResult()">
+        Compartilhar resultado
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+          <path d="M12 2l-8 6 8 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <p class="result-source">Baseado em A Psicologia Financeira · Morgan Housel (2020)</p>
+  </section>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
