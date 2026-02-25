@@ -3,7 +3,7 @@
 
 Quiz interativo que identifica o perfil comportamental financeiro do usuário com base nos conceitos do livro *A Psicologia Financeira*, de Morgan Housel. Desenvolvido como entrega técnica da atividade de aprendizagem ativa com NotebookLM.
 
-🔗 [Acessar o Quiz](https://almeidaladson.github.io/psicologia-financeira-quiz-dio/)
+🔗 [Acessar o Quiz](https://almeidaladson.github.io/quiz-psicologia-financeira/)
 
 ---
 
