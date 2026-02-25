@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Descubra seu perfil comportamental financeiro em 10 perguntas. Baseado no livro A Psicologia Financeira de Morgan Housel." />
   <title>Qual é o seu Perfil Financeiro? | A Psicologia Financeira</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
@@ -17,7 +18,7 @@
 
     <h1 class="intro-title">Qual é o seu<br><em>perfil financeiro?</em></h1>
 
-    <div class="intro-divider"></div>
+    <div class="intro-divider" aria-hidden="true"></div>
 
     <p class="intro-subtitle">
       10 perguntas sobre situações do dia a dia revelam como você realmente se comporta com dinheiro — muito além do que qualquer fórmula poderia explicar.
@@ -25,35 +26,35 @@
 
     <div class="intro-cards">
       <div class="intro-card">
-        <div class="intro-card-icon">🔇</div>
+        <div class="intro-card-icon" aria-hidden="true">🔇</div>
         <h3>Poupador Silencioso</h3>
         <p>Constrói riqueza invisível com constância e tempo.</p>
       </div>
       <div class="intro-card">
-        <div class="intro-card-icon">✨</div>
+        <div class="intro-card-icon" aria-hidden="true">✨</div>
         <h3>Caçador de Status</h3>
         <p>Usa o dinheiro como espelho da identidade social.</p>
       </div>
       <div class="intro-card">
-        <div class="intro-card-icon">⚖️</div>
+        <div class="intro-card-icon" aria-hidden="true">⚖️</div>
         <h3>Estrategista Razoável</h3>
         <p>Prefere planos que dormem em paz a planos perfeitos.</p>
       </div>
       <div class="intro-card">
-        <div class="intro-card-icon">🛡️</div>
+        <div class="intro-card-icon" aria-hidden="true">🛡️</div>
         <h3>Sobrevivente Precavido</h3>
         <p>Acredita que sobreviver a crises vale mais que lucrar.</p>
       </div>
     </div>
 
-    <button class="btn-primary" onclick="startQuiz()">
+    <button type="button" class="btn-primary" onclick="Quiz.start()">
       Descobrir meu perfil
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
         <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </button>
 
-    <p class="intro-source">Projeto de Portfólio · Psicologia Financeira · NotebookLM</p>
+    <p class="intro-source">Projeto de Portfólio · Psicologia Financeira · NotebookLM + Claude</p>
   </section>
 
   <!-- ══════════════════════════════
@@ -65,7 +66,14 @@
         <span class="progress-label">Progresso</span>
         <span class="progress-count" id="progress-count">1 / 10</span>
       </div>
-      <div class="progress-track">
+      <div
+        class="progress-track"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="10"
+        aria-label="Progresso do quiz"
+      >
         <div class="progress-fill" id="progress-fill" style="width: 10%"></div>
       </div>
     </div>
@@ -73,12 +81,12 @@
     <div class="question-card" id="question-card">
       <p class="question-number" id="q-number">Questão 01</p>
       <h2 class="question-text" id="q-text"></h2>
-      <div class="options-grid" id="options-grid"></div>
+      <div class="options-grid" id="options-grid" role="group" aria-label="Alternativas"></div>
     </div>
 
     <div class="quiz-nav">
-      <button class="btn-back" id="btn-back" onclick="prevQuestion()">← Voltar</button>
-      <button class="btn-next" id="btn-next" onclick="nextQuestion()">Próxima →</button>
+      <button type="button" class="btn-back" id="btn-back" onclick="Quiz.prev()">← Voltar</button>
+      <button type="button" class="btn-next" id="btn-next" onclick="Quiz.next()">Próxima →</button>
     </div>
   </section>
 
@@ -91,7 +99,7 @@
 
     <div class="result-card" id="result-card">
       <div class="profile-header">
-        <div class="profile-icon" id="result-icon"></div>
+        <div class="profile-icon" id="result-icon" aria-hidden="true"></div>
         <div class="profile-title-group">
           <h2 id="result-name"></h2>
           <p class="profile-subtitle" id="result-subtitle"></p>
@@ -120,10 +128,10 @@
     </div>
 
     <div class="result-actions">
-      <button class="btn-restart" onclick="restart()">↺ Refazer o quiz</button>
-      <button class="btn-primary" onclick="shareResult()">
+      <button type="button" class="btn-restart" onclick="Quiz.start()">↺ Refazer o quiz</button>
+      <button type="button" class="btn-primary" onclick="Quiz.share()">
         Compartilhar resultado
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none">
           <path d="M12 2l-8 6 8 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>

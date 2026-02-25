@@ -12,14 +12,9 @@
   --gold-light: #E8C96D;
   --dark: #0F0E0C;
   --dark-2: #1A1915;
-  --dark-3: #242218;
   --cream: #F5F0E8;
   --cream-2: #EDE8DC;
   --muted: #8A8575;
-  --accent-a: #4C9A84;
-  --accent-b: #9A4C6C;
-  --accent-c: #4C6C9A;
-  --accent-d: #7A9A4C;
 }
 
 /* ══════════════════════════════════════
@@ -136,7 +131,7 @@ body::before {
   border-radius: 16px;
   padding: 20px;
   text-align: left;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s ease;
 }
 
 .intro-card:hover {
@@ -186,10 +181,9 @@ body::before {
   border-radius: 100px;
   border: none;
   cursor: pointer;
-  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
   letter-spacing: 0.02em;
   box-shadow: 0 4px 32px rgba(201,168,76,0.25);
-  animation: fadeInUp 0.6s 0.35s ease both;
 }
 
 .btn-primary:hover {
@@ -202,6 +196,11 @@ body::before {
   transform: translateY(0);
 }
 
+.btn-primary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
 .btn-back {
   background: none;
   border: 1px solid rgba(255,255,255,0.12);
@@ -211,12 +210,17 @@ body::before {
   padding: 12px 24px;
   border-radius: 100px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-back:hover {
   border-color: rgba(255,255,255,0.3);
   color: var(--cream);
+}
+
+.btn-back:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
 }
 
 .btn-next {
@@ -229,7 +233,7 @@ body::before {
   border-radius: 100px;
   border: none;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background 0.2s ease, transform 0.15s ease;
   opacity: 0.4;
   pointer-events: none;
 }
@@ -244,6 +248,11 @@ body::before {
   transform: translateY(-1px);
 }
 
+.btn-next:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
 .btn-restart {
   background: none;
   border: 1px solid rgba(255,255,255,0.15);
@@ -253,12 +262,17 @@ body::before {
   padding: 14px 32px;
   border-radius: 100px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-restart:hover {
   border-color: var(--gold);
   color: var(--gold);
+}
+
+.btn-restart:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
 }
 
 /* ══════════════════════════════════════
@@ -346,12 +360,12 @@ body::before {
   align-items: flex-start;
   gap: 16px;
   background: rgba(255,255,255,0.03);
-  border: 1.5px solid rgba(255,255,255,0.08);
+  border: 2px solid rgba(255,255,255,0.08);
   border-radius: 14px;
   padding: 18px 20px;
   cursor: pointer;
   text-align: left;
-  transition: all 0.2s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
   color: var(--cream-2);
   font-family: 'DM Sans', sans-serif;
   font-size: 15px;
@@ -370,6 +384,11 @@ body::before {
   background: rgba(201,168,76,0.1);
 }
 
+.option-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
 .option-letter {
   flex-shrink: 0;
   width: 30px;
@@ -383,7 +402,7 @@ body::before {
   font-size: 12px;
   font-weight: 500;
   color: var(--muted);
-  transition: all 0.2s;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   letter-spacing: 0;
 }
 
@@ -649,6 +668,16 @@ body::before {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* ══════════════════════════════════════
+   ACCESSIBILITY — REDUCED MOTION
+══════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
