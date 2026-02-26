@@ -9,7 +9,7 @@ const Quiz = (() => {
   const profiles = {
     A: {
       name: "Poupador Silencioso",
-      icon: "🔇",
+      icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>`,
       color: "#4C9A84",
       subtitle: "Fortuna invisível · Longo prazo",
       headline: "Você é o\nPoupador Silencioso",
@@ -33,7 +33,7 @@ const Quiz = (() => {
     },
     B: {
       name: "Caçador de Status",
-      icon: "✨",
+      icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>`,
       color: "#9A4C6C",
       subtitle: "Validação social · Comparação",
       headline: "Você é o\nCaçador de Status",
@@ -57,7 +57,7 @@ const Quiz = (() => {
     },
     C: {
       name: "Estrategista Razoável",
-      icon: "⚖️",
+      icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="21"/><path d="M3 9l9-6 9 6"/><path d="M3 9c0 3.314 2.686 6 6 6s6-2.686 6-6"/><path d="M9 9c0 3.314 2.686 6 6 6s6-2.686 6-6"/></svg>`,
       color: "#4C6C9A",
       subtitle: "Equilíbrio emocional · Sustentabilidade",
       headline: "Você é o\nEstrategista Razoável",
@@ -81,7 +81,7 @@ const Quiz = (() => {
     },
     D: {
       name: "Sobrevivente Precavido",
-      icon: "🛡️",
+      icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
       color: "#7A9A4C",
       subtitle: "Preservação · Margem de segurança",
       headline: "Você é o\nSobrevivente Precavido",
@@ -301,7 +301,7 @@ const Quiz = (() => {
       profile.headline.replace('\n', '<br>');
 
     document.getElementById('result-card').style.setProperty('--profile-color', profile.color);
-    document.getElementById('result-icon').textContent = profile.icon;
+    document.getElementById('result-icon').innerHTML = profile.icon;
     document.getElementById('result-name').textContent = profile.name;
     document.getElementById('result-subtitle').textContent = `${profile.subtitle} · ${profile.chapters}`;
     document.getElementById('result-desc').textContent = profile.description;

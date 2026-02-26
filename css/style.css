@@ -139,8 +139,10 @@ body::before {
 }
 
 .intro-card-icon {
-  font-size: 22px;
-  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  color: var(--gold);
 }
 
 .intro-card h3 {
@@ -487,10 +489,10 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
   flex-shrink: 0;
   background: rgba(255,255,255,0.05);
   border: 1px solid rgba(255,255,255,0.08);
+  color: var(--gold);
 }
 
 .profile-title-group h2 {
